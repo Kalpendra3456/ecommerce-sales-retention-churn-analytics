@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment & secrets
+.env
+.env.*
+
+# Reproducible large/binary data artifacts (generated via `python run_pipeline.py`)
+data/raw/*.csv
+data/processed/*.db
+data/processed/*.csv
+data/star_schema/*.xlsx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,63 @@
+{
+  "kpis": {
+    "total_orders": 9997,
+    "completed_orders": 8808,
+    "buying_customers": 2426,
+    "total_net_revenue": 2225638.14,
+    "total_gross_profit": 939159.58,
+    "gross_margin_pct": 42.2,
+    "avg_order_value": 252.68,
+    "return_rate_pct": 7.23,
+    "cancel_rate_pct": 4.66,
+    "repeat_buyer_rate_pct": 82.23
+  },
+  "top_category": {
+    "category": "Electronics",
+    "net_revenue": 802370.79,
+    "gross_profit": 251573.24,
+    "total_items": 3970,
+    "returned_items": 267,
+    "gross_margin_pct": 31.353738587617325,
+    "return_rate_pct": 6.72544080604534
+  },
+  "highest_return_category": {
+    "category": "Fashion & Apparel",
+    "net_revenue": 334251.06,
+    "gross_profit": 169317.38,
+    "total_items": 3627,
+    "returned_items": 286,
+    "gross_margin_pct": 50.655749603307164,
+    "return_rate_pct": 7.885304659498208
+  },
+  "monthly_peak": {
+    "year_month": "2025-12",
+    "net_revenue": 245683.77,
+    "gross_profit": 99578.96,
+    "orders": 997
+  },
+  "rfm_highlights": {
+    "champions_customers": 797,
+    "champions_revenue_share_pct": 58.9,
+    "at_risk_customers": 525,
+    "at_risk_revenue": 330786.42
+  },
+  "churn_model": {
+    "cutoff_date": "2025-09-30",
+    "eval_window": "2025-10-01 to 2025-12-31",
+    "train_eval_customers": 2219,
+    "q4_churn_rate_pct": 55.48,
+    "test_roc_auc": 0.7853,
+    "test_accuracy": 0.7387,
+    "top_3_features": [
+      "recency_days",
+      "avg_gap_days",
+      "completed_orders"
+    ]
+  },
+  "high_risk_action_pool": {
+    "high_risk_customers": 908,
+    "historical_revenue_at_risk": 361461.02,
+    "estimated_10pct_winback_recovery": 36146.1
+  },
+  "avg_month1_retention_pct": 23.19
+}
