@@ -16,18 +16,15 @@
 
 ```mermaid
 erDiagram
+    direction LR
     Calendar ||--o{ Sales : "Day key"
     Customers ||--o{ Sales : "Buyer ID"
     Products ||--o{ Sales : SKU
     Customers ||--o{ Scores : "Buyer ID"
-    Cohorts {
-        string First_month
-        int Size
-        float Age_0_to_8
-    }
+    Cohorts
 ```
 
-The three dimensions filter Sales. Customers also filters Scores, which currently contains one row per buyer as of December 31, 2025. Cohorts is independent because it stores precomputed rates by first purchase month. Transaction filters cannot reconstruct those rates for an arbitrary segment.
+The three dimensions filter Sales. Customers also filters Scores, which currently contains one row per buyer as of December 31, 2025. The independent Cohorts table contains first purchase month, cohort size and retention at ages 0?8 months. It is disconnected because it stores precomputed rates by first purchase month. Transaction filters cannot reconstruct those rates for an arbitrary segment.
 
 ## Metric definitions
 

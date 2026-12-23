@@ -1,9 +1,13 @@
 """Check local Markdown links, gallery images, report packages and SQL."""
+from hashlib import sha256
+
 import json
 import re
 import sqlite3
 import zipfile
 from pathlib import Path
+
+from PIL import Image
 
 root = Path(__file__).resolve().parent
 readme = root / 'README.md'
@@ -14,9 +18,19 @@ for doc in [readme, *(root / 'docs').glob('*.md')]:
 
 gallery = sorted((root / 'docs/screenshots').glob('*.png'))
 assert len(gallery) == 5
+markdown = readme.read_text(encoding='utf8')
+images = re.findall(r'!\[([^\]]*)\]\((docs/screenshots/[^)]+)\)', markdown)
+assert [root / path for _, path in images] == gallery, 'Check gallery order and links'
+assert all(alt.strip() for alt, _ in images), 'Missing image description'
+seen = set()
 for image in gallery:
-    assert image.read_bytes().startswith(b'\x89PNG')
-    assert image.name in readme.read_text(encoding='utf8')
+    with Image.open(image) as png:
+        assert png.format == 'PNG' and png.width >= 1000, image
+        png.verify()
+    with Image.open(image) as png:
+        digest = sha256(png.convert('RGB').tobytes()).digest()
+        assert digest not in seen, f'Duplicate dashboard capture: {image}'
+        seen.add(digest)
 
 for suffix in ('pbix', 'pbit'):
     with zipfile.ZipFile(root / 'dashboards' / f'Commerce.{suffix}') as package:

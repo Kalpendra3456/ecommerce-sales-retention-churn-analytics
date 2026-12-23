@@ -10,18 +10,18 @@
 
 January 2024 through December 2025 · USD · [KPI source](reports/insights_summary.json)
 
-| Net revenue | Gross profit | Gross margin | Completed orders | Average order | Repeat buyers |
+| Net revenue | Gross profit | Gross margin | Completed orders | Average order | Repeat buyer rate |
 |---:|---:|---:|---:|---:|---:|
 | $2,225,638 | $939,160 | 42.2% | 8,808 | $252.68 | 82.23% |
 
 - **Revenue and profit have different leaders.** Electronics led sales at $802,371. Sports & Outdoors earned $257,977 in gross profit, about $6,404 more than Electronics on roughly $217,000 less revenue. Compare incremental profit when allocating promotions. [Category calculations](sql/portfolio_checks.sql)
 - **Return rates vary by category.** Fashion & Apparel had the highest share of returned orders at 7.81%, compared with 6.48% for Sports & Outdoors. Collect return reasons by product before changing policy. The data cannot explain why customers returned items.
-- **Repeat purchases often take time.** Of 2,426 buyers, 1,995 bought again during the study. The average month-one retention rate was 24.2% across 23 eligible cohorts. Test a first-month follow-up and measure incremental orders against a control group. [Cohort data](data/star_schema/cohort_retention_matrix.csv)
-- **Start with recency for targeting.** The boosted model ranked inactive buyers slightly worse than days since last purchase in two of three quarters. In Q4 its highest-risk fifth had 77.9% inactivity versus 56.0% overall. That concentration helps prioritize a test, but it cannot predict who will respond to an offer. [Backtest](reports/backtest.csv)
+- **Repeat purchasing depends on the observation window.** Of 2,426 buyers, 1,995 bought again during the study. The average month-one retention rate was 24.2% across 23 eligible cohorts. Test a first-month follow-up and measure incremental orders against a control group. [Cohort data](data/star_schema/cohort_retention_matrix.csv)
+- **Start with recency for targeting.** Days since last purchase ranked buyers by inactivity risk more accurately than the boosted model in two of three quarters. In Q4 its highest-risk fifth had 77.9% inactivity versus 56.0% overall. That concentration helps prioritize a test, but it cannot predict who will respond to an offer. [Backtest](reports/backtest.csv)
 
 ## Explore the Power BI report
 
-Download [Commerce.pbix](dashboards/Commerce.pbix) and open it in Power BI Desktop. The report contains **32 DAX measures, 18 page-level slicers and 20 KPI cards**. Start on the executive overview above. Select a year or region to narrow the totals, then select a chart bar to explore related visuals. Each image below opens at full size.
+Download [Commerce.pbix](dashboards/Commerce.pbix) and open it in Power BI Desktop. The report contains **32 DAX measures, 18 page-level slicers and 20 KPI cards**. Start on the executive overview above. Select a year or region to narrow the totals, then select a chart bar to explore related visuals. Click any screenshot to open it at full size.
 
 ### 02 · Product economics
 
@@ -50,7 +50,7 @@ Select a risk band or pilot arm to inspect buyers. The model flags 1,084 buyers 
 ## Project architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Four raw CSVs"] --> B["Python ETL"]
     B --> C["SQLite"]
     B --> D["Star schema"]
@@ -79,6 +79,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python run_pipeline.py
 python verify.py
+python check_docs.py
 ```
 
 Close the Excel workbook before rebuilding. The default run preserves the raw files. The optional `--regenerate` flag replaces them. The [verification script](verify.py) checks the supplied snapshot. New periods require updated cutoff dates and test expectations.
