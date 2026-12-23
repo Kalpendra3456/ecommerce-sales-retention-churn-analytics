@@ -1,119 +1,99 @@
-# E-Commerce Sales, Customer Retention & Churn Analytics
+# E-commerce sales, retention and churn
 
-An end-to-end **Data Analytics & Business Intelligence portfolio project** covering raw data ingestion, automated data quality auditing, relational SQL modeling, Star Schema exports for Power BI/Tableau, cohort & RFM segmentation, and leakage-free machine learning churn scoring.
+**Which products generate the most profit, and which customers are worth targeting for a return visit?** This portfolio project follows 2,426 buyers across two years of synthetic retail transactions. It connects order-level analysis in SQLite with customer segmentation, quarterly churn testing and a five-page Power BI report.
 
----
+[Power BI report](dashboards/Commerce.pbix) · [Excel dashboard](reports/Commerce.xlsx) · [Architecture](docs/architecture.md) · [SQL queries](sql/analytics_queries.sql) · [DAX measures](dashboards/Measures.dax) · [Run locally](#run-locally)
 
-## 1. Business Problem & Objectives
+![Executive overview showing revenue, gross profit, margin, orders and regional performance](docs/screenshots/01-overview.png)
 
-An online multi-category retailer generated **\$2.23M in net revenue** across 2024–2025, yet faces two silent profitability leaks:
-1. **Early post-purchase drop-off:** Average Month-1 cohort retention sits at **23.19%**, leaving growth dependent on continuous acquisition.
-2. **Margin & return pressure:** High-volume categories like Electronics carry lower gross margins (**31.35%**), while Fashion & Apparel exhibits the highest return rate (**7.89%**).
+## What the data shows
 
-**Goal:** Build an automated analytics pipeline and Star Schema data model to diagnose revenue/margin drivers, quantify retention decay, and identify **high-value churn-risk customers** for targeted win-back campaigns.
+January 2024 through December 2025 · USD · [KPI source](reports/insights_summary.json)
 
----
+| Net revenue | Gross profit | Gross margin | Completed orders | Average order | Repeat buyers |
+|---:|---:|---:|---:|---:|---:|
+| $2,225,638 | $939,160 | 42.2% | 8,808 | $252.68 | 82.23% |
 
-## 2. Project Architecture
+- **Revenue and profit have different leaders.** Electronics led sales at $802,371. Sports & Outdoors earned $257,977 in gross profit, about $6,404 more than Electronics on roughly $217,000 less revenue. Compare incremental profit when allocating promotions. [Category calculations](sql/portfolio_checks.sql)
+- **Return rates vary by category.** Fashion & Apparel had the highest share of returned orders at 7.81%, compared with 6.48% for Sports & Outdoors. Collect return reasons by product before changing policy. The data cannot explain why customers returned items.
+- **Repeat purchases often take time.** Of 2,426 buyers, 1,995 bought again during the study. The average month-one retention rate was 24.2% across 23 eligible cohorts. Test a first-month follow-up and measure incremental orders against a control group. [Cohort data](data/star_schema/cohort_retention_matrix.csv)
+- **Start with recency for targeting.** The boosted model ranked inactive buyers slightly worse than days since last purchase in two of three quarters. In Q4 its highest-risk fifth had 77.9% inactivity versus 56.0% overall. That concentration helps prioritize a test, but it cannot predict who will respond to an offer. [Backtest](reports/backtest.csv)
 
-```text
-data/raw/ (Messy CSVs)
-   │
-   ▼  [src/etl_pipeline.py]
-   ├──► reports/data_quality_report.md   (Audit: duplicates, nulls, orphans quarantined)
-   ├──► data/processed/ecommerce.db      (SQLite: normalized + Star Schema tables)
-   └──► data/star_schema/                (CSV + XLSX Star Schema for Power BI / Tableau)
-           │
-           ├──► [sql/analytics_queries.sql]   (CTEs, Window Functions, Cohort & RFM SQL)
-           └──► [src/analysis_and_churn.py]   (EDA charts, RFM + Random Forest Churn Model)
-                   ├──► data/star_schema/customer_rfm_churn.csv
-                   ├──► data/star_schema/cohort_retention_matrix.csv
-                   └──► reports/figures/*.png
+## Explore the Power BI report
+
+Download [Commerce.pbix](dashboards/Commerce.pbix) and open it in Power BI Desktop. The report contains **32 DAX measures, 18 page-level slicers and 20 KPI cards**. Start on the executive overview above. Select a year or region to narrow the totals, then select a chart bar to explore related visuals. Each image below opens at full size.
+
+### 02 · Product economics
+
+Compare gross margin and order returns, then select a category to inspect its products. A multi-category order can appear under several categories. The total counts each order once.
+
+![Product economics with category margin and return comparisons and a product detail table](docs/screenshots/02-products.png)
+
+### 03 · Customer behavior
+
+Filter by channel, region or loyalty tier to compare active buyers, repeat purchasing and profit per buyer. Repeat purchase counts reflect the selected period.
+
+![Customer behavior showing active buyers by month, channel repeat rates and regional performance](docs/screenshots/03-customers.png)
+
+### 04 · Cohort retention
+
+Choose an entry year or first purchase month. Month 1 means the next calendar month. The total averages eligible cohorts equally. Blank cells indicate months beyond the observation window.
+
+![Cohort retention with month one, three and six rates and monthly retention table](docs/screenshots/04-retention.png)
+
+### 05 · Churn and retention pilot
+
+Select a risk band or pilot arm to inspect buyers. The model flags 1,084 buyers at the illustrative 65% threshold. The proposed pilot uses 200 of them, randomly split between offer and control. No campaign ran and no Q1 2026 outcomes are available.
+
+![Churn report showing RFM segments, gross profit by risk band and the proposed pilot](docs/screenshots/05-churn.png)
+
+## Project architecture
+
+```mermaid
+flowchart LR
+    A["Four raw CSVs"] --> B["Python ETL"]
+    B --> C["SQLite"]
+    B --> D["Star schema"]
+    B --> E["Audit and quarantine"]
+    C --> F["SQL analysis"]
+    D --> G["RFM and cohorts"]
+    G --> H["Quarterly churn tests"]
+    C --> H
+    H --> I["Excel and pilot CSV"]
+    H --> J["Power BI template"]
+    D --> J
+    G --> J
+    J --> K["Power BI Desktop"]
 ```
 
----
+[Data model and metric definitions](docs/architecture.md) · [Model evaluation and pilot economics](docs/model.md) · [Quality audit](reports/data_quality_report.md)
 
-## 3. Data Quality & Remediation Summary
+## Run locally
 
-Raw transactional tables (`customers`, `products`, `orders`, `order_items`) contained realistic ingestion defects. `src/etl_pipeline.py` audited and remediated them before loading `ecommerce.db` (see [Data Quality Report](reports/data_quality_report.md)):
-
-| Table | Raw Rows | Clean Rows | Duplicates Removed | Quarantined Rows | Key Fixes Applied |
-|---|---:|---:|---:|---:|---|
-| `customers` | 2,535 | 2,500 | 35 | 0 | Standardized 45 region strings; imputed 20 null regions & 38 null emails |
-| `products` | 60 | 60 | 0 | 0 | Standardized 8 category casing/whitespace issues; computed unit margins |
-| `orders` | 10,141 | 10,009 | 120 | 12 | Normalized 90 slash dates; imputed 65 null shipping costs; quarantined 12 orphan orders |
-| `order_items` | 18,499 | 18,289 | 150 | 60 | Imputed 110 null discounts; quarantined 35 non-positive qty & 25 zero-price rows |
-
----
-
-## 4. Key Analytical Findings
-
-### Executive KPIs (2024–2025)
-- **Net Revenue:** \$2,225,638.14 across **8,808 completed orders** (9,997 total orders)
-- **Gross Profit:** \$939,159.58 (**42.20% Gross Margin**)
-- **Average Order Value (AOV):** \$252.68
-- **Order Return Rate:** 7.23% | **Cancellation Rate:** 4.66%
-- **Peak Month:** December 2025 (**\$245,683.77** net revenue, 997 completed orders)
-
-### Revenue, Category Margin & Cohort Retention
-- **Revenue vs. Profit Mix:** *Electronics* leads top-line revenue (\$802,370.79, 31.35% margin), whereas *Sports & Outdoors* delivers the highest total gross profit (\$257,977.16 at 44.09% margin) and *Health & Beauty* achieves the highest margin rate (**60.21%**).
-- **Channel Quality:** *Email & Referral* produces the highest repeat-buyer rate (**83.50%**) and average customer LTV (**\$953.96**).
-- **RFM Concentration:** **797 Champions** (32.9% of active buyers) generate **58.90%** of total revenue, while **525 At-Risk customers** represent **\$330,786.42** in historical spend.
-
-![Monthly Revenue and Gross Profit](reports/figures/01_monthly_revenue_profit.png)
-![Cohort Retention Heatmap](reports/figures/03_cohort_retention_heatmap.png)
-
-### Leakage-Free Churn Modeling
-- **Methodology:** Built a strictly leakage-free Random Forest classifier at cutoff `2025-09-30` to predict Q4 2025 churn (`2025-10-01` to `2025-12-31`), achieving **0.7853 ROC-AUC** on a 25% stratified holdout set.
-- **Top Churn Drivers:** `recency_days`, `avg_gap_days`, and `completed_orders`.
-- **Actionable Exposure:** **908 High-Risk customers** scored as of `2025-12-31` represent **\$361,461.02** in historical revenue exposure.
-
-![Churn Risk Drivers](reports/figures/05_churn_risk_drivers.png)
-
----
-
-## 5. Quantified Business Recommendations
-
-1. **Launch a Targeted High-Risk Win-Back Campaign (\$36.1K+ Impact):** Deploy personalized 10%–15% margin-safe incentives to the **908 High-Risk customers** (prioritizing top-monetary At-Risk accounts exported in `data/star_schema/customer_rfm_churn.csv`). Recovering just **10%** of this exposed revenue adds **~\$36,146** in incremental sales.
-2. **Shift Acquisition Budget Toward Email & Referral + High-Margin Bundles:** Reallocate paid spend toward referral loops (highest LTV at **\$953.96**) and bundle *Electronics* purchases with high-margin *Health & Beauty* or *Sports & Outdoors* accessories to lift blended gross margin above 44%.
-3. **Audit Fashion & Apparel Sizing/Quality:** Reducing *Fashion & Apparel*'s **7.89%** return rate by 1.5 percentage points through improved sizing guidance directly recovers gross margin and lowers reverse-logistics costs.
-4. **Automate a 30-Day Post-Purchase Onboarding Flow:** Address the Month-1 retention drop (**23.19%** average retention) with a Day-14 replenishment/cross-sell trigger before customers exceed their `avg_gap_days` threshold.
-
----
-
-## 6. Tech Stack & Repository Structure
-
-- **Languages & Libraries:** Python (`pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `Faker`, `openpyxl`), SQL (SQLite with CTEs & Window Functions)
-- **BI Modeling:** Power BI / Tableau Star Schema (`dim_customers`, `dim_products`, `dim_date`, `fact_sales`, `customer_rfm_churn`) + DAX Measures
-
-```text
-├── run_pipeline.py                    # One-command full pipeline runner
-├── requirements.txt
-├── src/
-│   ├── generate_data.py               # Realistic multi-table messy dataset generator
-│   ├── etl_pipeline.py                # Cleaning, quality audit, SQLite & Star Schema export
-│   ├── run_sql_checks.py              # Automated runner for SQL analytics queries
-│   └── analysis_and_churn.py          # EDA plots, RFM, cohorts & Random Forest churn model
-├── sql/
-│   └── analytics_queries.sql          # 7 portfolio-grade SQL queries (CTEs, LAG, NTILE, cohorts)
-├── notebooks/
-│   └── eda_retention_churn.ipynb      # Interactive analytical walkthrough notebook
-├── dashboards/
-│   └── bi_modeling_guide.md           # Star Schema relationships, DAX measures & dashboard layout
-└── reports/
-    ├── data_quality_report.md         # Automated raw-vs-clean data audit
-    ├── insights_summary.json          # Verified KPI & model metrics output
-    └── figures/                       # Publication-ready PNG charts
-```
-
----
-
-## 7. How to Reproduce
+Use Python 3.12 or newer from the repository root. The supplied synthetic CSVs are sufficient. Power BI Desktop is only needed to edit or save the interactive report.
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+# Activate with .venv\Scripts\Activate.ps1 in PowerShell
+# On macOS or Linux use source .venv/bin/activate
+python -m pip install -r requirements.txt
 python run_pipeline.py
+python verify.py
 ```
 
-Or open `notebooks/eda_retention_churn.ipynb` to explore the tables and visualizations interactively, and import `data/star_schema/ecommerce_star_schema.xlsx` into Power BI using [dashboards/bi_modeling_guide.md](dashboards/bi_modeling_guide.md).
+Close the Excel workbook before rebuilding. The default run preserves the raw files. The optional `--regenerate` flag replaces them. The [verification script](verify.py) checks the supplied snapshot. New periods require updated cutoff dates and test expectations.
 
+| To inspect | Open or run |
+|---|---|
+| Cleaning and key checks | [ETL pipeline](src/etl_pipeline.py) |
+| SQL windows, rankings and cohorts | `python src/run_sql_checks.py` |
+| Exploratory analysis | [Notebook](notebooks/eda_retention_churn.ipynb) in Jupyter after the pipeline |
+| Temporal validation and pilot scoring | [Advanced analysis](src/advanced.py) |
+| Rebuild the Power BI template | `python dashboards/build_report.py` |
+| Continuous integration | [GitHub Actions workflow](.github/workflows/check.yml) |
+
+**Power BI refresh.** The PBIX and [template](dashboards/Commerce.pbit) embed the project snapshot. Desktop Refresh reloads those rows. To include changed CSVs, rebuild the template, open it in Desktop and save a new PBIX. Keep a copy of any manual report edits.
+
+## Scope and license
+
+All customers and transactions are simulated. The results illustrate analytical methods and have no measured commercial impact. The project code is distributed under the [MIT License](LICENSE).

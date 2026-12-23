@@ -1,0 +1,61 @@
+product_id,product_name,category,list_price,unit_cost,is_active
+PROD-0001,Essential Headphones 1,ELECTRONICS,95.77,63.56,True
+PROD-0002,Classic Webcam 2,  electronics,250.16,151.55,True
+PROD-0003,Eco Power Bank 3,ELECTRONICS,403.78,248.51,False
+PROD-0004,Studio Smart Watch 4,Electronics,122.58,74.77,False
+PROD-0005,Lite Speaker 5,Electronics,364.96,242.13,True
+PROD-0006,Essential Keyboard 6,Electronics,70.33,45.45,True
+PROD-0007,Classic USB Hub 7,Electronics,197.33,125.6,True
+PROD-0008,Eco Monitor Light 8,Electronics,288.13,189.28,True
+PROD-0009,Studio Headphones 9,Electronics,51.1,35.18,False
+PROD-0010,Lite Webcam 10,Electronics,53.5,33.31,False
+PROD-0011,Essential Power Bank 11,Electronics,303.91,183.59,False
+PROD-0012,Classic Smart Watch 12,Electronics,229.04,155.99,True
+PROD-0013,Classic Coffee Maker 13,Home & Kitchen,128.57,62.16,False
+PROD-0014,Eco Air Fryer 14,  home & kitchen,105.95,53.12,True
+PROD-0015,Studio Blender 15,Home & Kitchen,122.55,72.15,True
+PROD-0016,Lite Knife Set 16,Home & Kitchen,28.06,16.55,True
+PROD-0017,Essential Kettle 17,Home & Kitchen,148.33,76.28,True
+PROD-0018,Classic Storage Rack 18,Home & Kitchen,88.12,43.77,True
+PROD-0019,Eco Pan Set 19,Home & Kitchen,72.87,38.24,True
+PROD-0020,Studio Lamp 20,Home & Kitchen,51.41,26.04,True
+PROD-0021,Lite Coffee Maker 21,Home & Kitchen,153.69,81.18,False
+PROD-0022,Essential Air Fryer 22,Home & Kitchen,181.2,93.04,False
+PROD-0023,Classic Blender 23,Home & Kitchen,158.67,86.0,True
+PROD-0024,Eco Knife Set 24,Home & Kitchen,61.42,32.65,True
+PROD-0025,Eco Jacket 25,Fashion & Apparel,93.72,41.7,True
+PROD-0026,Studio Sneakers 26,Fashion & Apparel,70.62,29.82,True
+PROD-0027,Lite Backpack 27,FASHION & APPAREL,44.77,23.23,True
+PROD-0028,Essential Hoodie 28,FASHION & APPAREL,109.18,48.66,True
+PROD-0029,Classic Chinos 29,Fashion & Apparel,18.85,8.2,True
+PROD-0030,Eco Tote Bag 30,Fashion & Apparel,71.72,32.64,True
+PROD-0031,Studio Running Tee 31,Fashion & Apparel,135.46,59.71,True
+PROD-0032,Lite Sunglasses 32,Fashion & Apparel,60.77,29.03,False
+PROD-0033,Essential Jacket 33,Fashion & Apparel,35.24,18.81,True
+PROD-0034,Classic Sneakers 34,Fashion & Apparel,116.76,62.28,False
+PROD-0035,Eco Backpack 35,Fashion & Apparel,20.17,9.08,True
+PROD-0036,Studio Hoodie 36,Fashion & Apparel,131.9,53.04,True
+PROD-0037,Lite Chinos 37,Fashion & Apparel,26.41,13.27,True
+PROD-0038,Essential Tote Bag 38,Fashion & Apparel,113.88,55.94,False
+PROD-0039,Lite Serum 39,  health & beauty,64.8,23.8,True
+PROD-0040,Essential Moisturizer 40,Health & Beauty,23.53,8.1,True
+PROD-0041,Classic Electric Brush 41,Health & Beauty,36.06,16.06,True
+PROD-0042,Eco Sunscreen 42,Health & Beauty,46.66,16.6,True
+PROD-0043,Studio Hair Dryer 43,Health & Beauty,59.49,17.87,True
+PROD-0044,Lite Cleanser 44,Health & Beauty,57.15,19.23,False
+PROD-0045,Essential Vitamin Kit 45,Health & Beauty,63.56,24.38,True
+PROD-0046,Classic Mask 46,Health & Beauty,38.91,12.65,False
+PROD-0047,Eco Serum 47,Health & Beauty,35.31,15.43,True
+PROD-0048,Studio Moisturizer 48,  health & beauty,51.01,21.93,False
+PROD-0049,Lite Electric Brush 49,Health & Beauty,72.4,22.33,True
+PROD-0050,Essential Sunscreen 50,Health & Beauty,33.76,10.52,True
+PROD-0051,Essential Yoga Mat 51,Sports & Outdoors,222.56,124.71,True
+PROD-0052,Classic Dumbbell Set 52,Sports & Outdoors,159.4,85.21,False
+PROD-0053,Eco Trail Pack 53,Sports & Outdoors,162.32,93.45,True
+PROD-0054,Studio Water Bottle 54,Sports & Outdoors,153.33,86.6,True
+PROD-0055,Lite Resistance Bands 55,Sports & Outdoors,235.0,109.15,True
+PROD-0056,Essential Camp Lantern 56,Sports & Outdoors,108.11,63.08,False
+PROD-0057,Classic Helmet 57,Sports & Outdoors,55.39,28.31,True
+PROD-0058,Eco Yoga Mat 58,Sports & Outdoors,117.06,69.14,True
+PROD-0059,Studio Dumbbell Set 59,Sports & Outdoors,124.78,74.4,False
+PROD-0060,Lite Trail Pack 60,Sports & Outdoors,163.09,94.97,True

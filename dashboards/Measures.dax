@@ -1,0 +1,95 @@
+// Sales
+Revenue = SUM(Sales[Net])
+
+// Sales
+Gross profit = SUM(Sales[GP])
+
+// Sales
+Margin = DIVIDE([Gross profit],[Revenue])
+
+// Sales
+Orders = DISTINCTCOUNT(Sales[Order ID])
+
+// Sales
+Completed orders = CALCULATE([Orders],Sales[Complete]=1)
+
+// Sales
+Average order = DIVIDE([Revenue],[Completed orders])
+
+// Sales
+Buyers = CALCULATE(DISTINCTCOUNT(Sales[Buyer ID]),Sales[Complete]=1)
+
+// Sales
+Repeat buyers = COUNTROWS(FILTER(VALUES(Sales[Buyer ID]),[Completed orders]>1))
+
+// Sales
+Repeat rate = DIVIDE([Repeat buyers],[Buyers])
+
+// Sales
+Returns = CALCULATE([Orders],Sales[Returned]=1)+0
+
+// Sales
+Return rate = DIVIDE([Returns],[Orders])
+
+// Sales
+Cancel rate = DIVIDE(CALCULATE([Orders],Sales[Cancelled]=1)+0,[Orders])
+
+// Sales
+Units sold = CALCULATE(SUM(Sales[Quantity]),Sales[Complete]=1)
+
+// Sales
+Profit per buyer = DIVIDE([Gross profit],[Buyers])
+
+// Scores
+Scored buyers = COUNTROWS(Scores)
+
+// Scores
+Mean risk = AVERAGE(Scores[Score])
+
+// Scores
+Historical sales = SUM(Scores[History])
+
+// Scores
+Historical profit = SUM(Scores[Profit to date])
+
+// Scores
+Days since order = AVERAGE(Scores[Days away])
+
+// Scores
+Priority = SUM(Scores[Weight])
+
+// Scores
+High risk = CALCULATE([Scored buyers],KEEPFILTERS(Scores[Risk band]="High"))+0
+
+// Scores
+High risk share = DIVIDE([High risk],[Scored buyers])
+
+// Cohorts
+Cohort buyers = SUM(Cohorts[Size])
+
+// Cohorts
+Month 0 = AVERAGE(Cohorts[Age 0])
+
+// Cohorts
+Month 1 = AVERAGE(Cohorts[Age 1])
+
+// Cohorts
+Month 2 = AVERAGE(Cohorts[Age 2])
+
+// Cohorts
+Month 3 = AVERAGE(Cohorts[Age 3])
+
+// Cohorts
+Month 4 = AVERAGE(Cohorts[Age 4])
+
+// Cohorts
+Month 5 = AVERAGE(Cohorts[Age 5])
+
+// Cohorts
+Month 6 = AVERAGE(Cohorts[Age 6])
+
+// Cohorts
+Month 7 = AVERAGE(Cohorts[Age 7])
+
+// Cohorts
+Month 8 = AVERAGE(Cohorts[Age 8])

@@ -15,7 +15,7 @@ env/
 .env.*
 
 # Reproducible large/binary data artifacts (generated via `python run_pipeline.py`)
-data/raw/*.csv
+# Keep synthetic inputs for reproducibility
 data/processed/*.db
 data/processed/*.csv
 data/star_schema/*.xlsx
@@ -26,3 +26,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+
+# Original local draft, excluded from distribution
+/dashboards/ecommerce first page.pbix
+~$*
+*.tmp

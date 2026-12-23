@@ -46,8 +46,8 @@
     "eval_window": "2025-10-01 to 2025-12-31",
     "train_eval_customers": 2219,
     "q4_churn_rate_pct": 55.48,
-    "test_roc_auc": 0.7853,
-    "test_accuracy": 0.7387,
+    "test_roc_auc": 0.792,
+    "test_accuracy": 0.7423,
     "top_3_features": [
       "recency_days",
       "avg_gap_days",
@@ -55,9 +55,9 @@
     ]
   },
   "high_risk_action_pool": {
-    "high_risk_customers": 908,
-    "historical_revenue_at_risk": 361461.02,
-    "estimated_10pct_winback_recovery": 36146.1
+    "high_risk_customers": 928,
+    "historical_revenue_at_risk": 376419.14,
+    "illustrative_10pct_of_history": 37641.91
   },
-  "avg_month1_retention_pct": 23.19
+  "avg_month1_retention_pct": 24.2
 }

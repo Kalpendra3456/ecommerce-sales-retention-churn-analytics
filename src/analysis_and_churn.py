@@ -148,6 +148,8 @@ def build_cohort_retention(fact: pd.DataFrame) -> pd.DataFrame:
         .nunique()
         .unstack(fill_value=0)
     )
+    for age in cohort_counts.columns:
+        cohort_counts.loc[cohort_counts.index + age > completed.order_month.max(), age] = np.nan
     cohort_sizes = cohort_counts[0]
     retention = cohort_counts.divide(cohort_sizes, axis=0) * 100
 
@@ -301,7 +303,7 @@ def train_and_score_churn(
         "return_rate",
         "category_breadth",
     ]
-    cat_cols = ["region", "acquisition_channel", "loyalty_tier"]
+    cat_cols = ["region", "acquisition_channel"]
 
     X = train_feats[num_cols + cat_cols]
     y = train_feats["churned_q4"]
@@ -494,7 +496,7 @@ def main() -> None:
         "high_risk_action_pool": {
             "high_risk_customers": int(len(high_risk_custs)),
             "historical_revenue_at_risk": round(float(high_risk_custs["monetary"].sum()), 2),
-            "estimated_10pct_winback_recovery": round(float(high_risk_custs["monetary"].sum() * 0.10), 2),
+            "illustrative_10pct_of_history": round(float(high_risk_custs["monetary"].sum() * 0.10), 2),
         },
         "avg_month1_retention_pct": round(float(retention_df[1].dropna().mean()), 2),
     }
